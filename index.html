@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRANHUB Admin | Painel de Tokens</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="admin-bg">
+    <span class="admin-glow admin-glow-1"></span>
+    <span class="admin-glow admin-glow-2"></span>
+    <span class="admin-grid"></span>
+  </div>
+
+  <!-- LOGIN ADMIN -->
+  <section class="admin-login-screen" id="adminLoginScreen">
+    <div class="admin-login-card" id="adminLoginCard">
+      <div class="admin-login-logo-wrap">
+        <img
+          src="GranHUB LOGO AZUL.png"
+          alt="Logo GranHub"
+          class="admin-login-logo"
+        />
+      </div>
+
+      <span class="admin-login-badge">
+        <i class="fa-solid fa-lock"></i>
+        Acesso restrito
+      </span>
+
+      <h1>Painel Administrativo</h1>
+
+      <p>
+        Informe o e-mail autorizado para acessar o painel interno do GranHub.
+      </p>
+
+      <form id="adminLoginForm" class="admin-login-form">
+        <div class="admin-login-field">
+          <label for="adminEmailInput">E-mail do funcionário</label>
+
+          <div class="admin-login-input">
+            <i class="fa-solid fa-envelope"></i>
+
+            <input
+              type="email"
+              id="adminEmailInput"
+              placeholder="Digite seu e-mail de acesso"
+              required
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="admin-login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          Entrar no painel
+        </button>
+      </form>
+
+      <div class="admin-login-help">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Acesso permitido somente para funcionários cadastrados no sistema.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAINEL ADMIN -->
+  <div id="adminApp" class="admin-app-shell locked">
+    <!-- LOADER -->
+    <div class="admin-loader" id="adminLoader">
+      <div class="admin-loader__box">
+        <div class="admin-loader__logo-wrap">
+          <img
+            src="GranHUB LOGO AZUL.png"
+            alt="Logo GranHub"
+            class="admin-loader__logo"
+          />
+        </div>
+
+        <div class="loader-ring"></div>
+
+        <div class="loader-line">
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOPO -->
+    <header class="admin-header">
+      <div class="admin-header__left">
+        <div class="brand-box">
+          <div class="brand-box__logo-wrap">
+            <img
+              src="GranHUB LOGO AZUL.png"
+              alt="Logo GranHub"
+              class="brand-box__logo"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-header__right">
+        <div class="logged-user-box" id="loggedUserBox">
+          <div class="logged-user-avatar">
+            <img
+              id="loggedUserPhoto"
+              src="img/funcionarios/default.png"
+              alt="Foto do funcionário"
+            />
+          </div>
+
+          <div class="logged-user-info">
+            <strong id="loggedUserName">Funcionário</strong>
+            <span id="loggedUserRole">Cargo</span>
+          </div>
+        </div>
+
+        <a href="#" class="header-btn" id="openSheetBtn">
+          <i class="fa-solid fa-table"></i>
+          Abrir planilha
+        </a>
+
+        <button class="header-btn" id="refreshDataBtn" type="button">
+          <i class="fa-solid fa-rotate-right"></i>
+          Atualizar dados
+        </button>
+
+        <a
+          href="#"
+          class="header-btn header-btn--site"
+          id="openSiteBtn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fa-solid fa-globe"></i>
+          Acessar site GranHub
+        </a>
+
+        <button class="header-btn header-btn--logout" id="logoutAdminBtn" type="button">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO -->
+    <main class="admin-main">
+      <!-- SIDEBAR -->
+      <aside class="admin-sidebar" id="adminSidebar">
+        <button class="sidebar-link active" data-tab="dashboard">
+          <i class="fa-solid fa-chart-line"></i>
+          <span>Visão geral</span>
+        </button>
+
+        <button class="sidebar-link" data-tab="novo-cliente">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Novo cliente/token</span>
+        </button>
+
+        <button class="sidebar-link" data-tab="novo-servico">
+          <i class="fa-solid fa-file-circle-plus"></i>
+          <span>Adicionar serviço</span>
+        </button>
+
+        <button class="sidebar-link" data-tab="editar-cliente">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <span>Editar cliente</span>
+        </button>
+
+        <button class="sidebar-link" data-tab="listar-clientes">
+          <i class="fa-solid fa-users"></i>
+          <span>Clientes cadastrados</span>
+        </button>
+
+        <button class="sidebar-link" data-tab="listar-servicos">
+          <i class="fa-solid fa-folder-tree"></i>
+          <span>Serviços cadastrados</span>
+        </button>
+
+        <button class="sidebar-link sidebar-link--danger" data-tab="excluir-cadastro">
+          <i class="fa-solid fa-user-xmark"></i>
+          <span>Excluir cadastro</span>
+        </button>
+
+        <button class="sidebar-link sidebar-link--portfolio" data-tab="portfolio-granstudio">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Portfólio GranStudio</span>
+        </button>
+
+        <button class="sidebar-link sidebar-link--logs" data-tab="logs-acesso">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Logs de acesso</span>
+        </button>
+
+        <button class="sidebar-link" data-tab="tutoriais">
+          <i class="fa-solid fa-circle-play"></i>
+          <span>Tutoriais</span>
+        </button>
+      </aside>
+
+      <!-- ÁREA CENTRAL -->
+      <section class="admin-content">
+        <!-- DASHBOARD -->
+        <section class="tab-section active" id="tab-dashboard">
+          <div class="section-top">
+            <div>
+              <span class="section-badge">
+                <i class="fa-solid fa-chart-pie"></i>
+                Gestão do portal
+              </span>
+
+              <h2>Visão geral do painel</h2>
+
+              <p>
+                Gerencie tokens, clientes, serviços, portfólio, logs de acesso e atualizações
+                do GRANHUB em um só lugar.
+              </p>
+            </div>
+          </div>
+
+          <div class="portfolio-highlight">
+            <div class="portfolio-highlight__content">
+              <span>
+                <i class="fa-solid fa-star"></i>
+                PORTFÓLIO
+              </span>
+
+              <h3>Gerenciar Portfólio GranStudio</h3>
+
+              <p>
+                Acesse diretamente a página de gerenciamento do portfólio GranStudio.
+              </p>
+            </div>
+
+            <a
+              href="granstudioadmin.html"
+              class="portfolio-yellow-btn"
+              id="portfolioManagePageBtn"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              GERENCIAR PORTFÓLIO GRANSTUDIO
+            </a>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-card__icon">
+                <i class="fa-solid fa-users"></i>
+              </div>
+
+              <div>
+                <span>Total de clientes</span>
+                <strong id="statTotalClientes">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__icon">
+                <i class="fa-solid fa-key"></i>
+              </div>
+
+              <div>
+                <span>Tokens ativos</span>
+                <strong id="statTokensAtivos">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__icon">
+                <i class="fa-solid fa-folder-open"></i>
+              </div>
+
+              <div>
+                <span>Serviços cadastrados</span>
+                <strong id="statTotalServicos">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__icon">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+              </div>
+
+              <div>
+                <span>Última leitura</span>
+                <strong id="statUltimaLeitura">--:--</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="dashboard-card">
+              <div class="card-head">
+                <h3>Resumo rápido</h3>
+              </div>
+
+              <div class="summary-list">
+                <div class="summary-item">
+                  <span>Clientes ativos</span>
+                  <strong id="summaryAtivos">0</strong>
+                </div>
+
+                <div class="summary-item">
+                  <span>Clientes inativos</span>
+                  <strong id="summaryInativos">0</strong>
+                </div>
+
+                <div class="summary-item">
+                  <span>Engenharia Civil</span>
+                  <strong id="summaryEngenharia">0</strong>
+                </div>
+
+                <div class="summary-item">
+                  <span>Saúde e Segurança</span>
+                  <strong id="summarySeguranca">0</strong>
+                </div>
+
+                <div class="summary-item">
+                  <span>Arquitetura</span>
+                  <strong id="summaryArquitetura">0</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="dashboard-card">
+              <div class="card-head">
+                <h3>Ações rápidas</h3>
+              </div>
+
+              <div class="quick-actions">
+                <button class="quick-btn" data-go-tab="novo-cliente">
+                  <i class="fa-solid fa-user-plus"></i>
+                  Cadastrar novo cliente
+                </button>
+
+                <button class="quick-btn" data-go-tab="novo-servico">
+                  <i class="fa-solid fa-file-circle-plus"></i>
+                  Adicionar novo serviço
+                </button>
+
+                <button class="quick-btn" data-go-tab="editar-cliente">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  Atualizar cliente
+                </button>
+
+                <button class="quick-btn" data-go-tab="listar-clientes">
+                  <i class="fa-solid fa-users"></i>
+                  Ver clientes
+                </button>
+
+                <button class="quick-btn quick-btn--danger" data-go-tab="excluir-cadastro">
+                  <i class="fa-solid fa-user-xmark"></i>
+                  Excluir cadastro
+                </button>
+
+                <a
+                  href="#"
+                  class="quick-btn quick-btn--portfolio"
+                  id="portfolioManageQuickBtn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-solid fa-briefcase"></i>
+                  Gerenciar portfólio
+                </a>
+
+                <button class="quick-btn quick-btn--logs" data-go-tab="logs-acesso">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  Ver logs de acesso
+                </button>
+
+                <a
+                  href="#"
+                  class="quick-btn quick-btn--link"
+                  id="openSheetBtnQuick"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-solid fa-table"></i>
+                  Abrir planilha
+                </a>
+
+                <a
+                  href="#"
+                  class="quick-btn quick-btn--link"
+                  id="openSiteBtnQuick"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i class="fa-solid fa-globe"></i>
+                  Acessar site GranHub
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      
+                <!-- NOVO CLIENTE -->
+        <section class="tab-section" id="tab-novo-cliente">
+          <div class="section-top">
+            <div>
+              <span class="section-badge">
+                <i class="fa-solid fa-user-plus"></i>
+                Cadastro inicial
+              </span>
+
+              <h2>Cadastrar novo cliente e token</h2>
+
+              <p>
+                Registre uma nova conta do GRANHUB com os dados principais.
+              </p>
+            </div>
+          </div>
+
+          <form class="admin-form" id="formNovoCliente">
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="empresaNovo">Nome da empresa</label>
+                <input type="text" id="empresaNovo" placeholder="Ex: Gransafety" required />
+              </div>
+
+              <div class="form-group">
+                <label for="tokenNovo">Token</label>
+
+                <div class="input-with-button">
+                  <input type="text" id="tokenNovo" placeholder="Ex: GRAN-CLIENTE-001" required />
+
+                  <button type="button" class="mini-btn" id="gerarTokenBtn">
+                    Gerar
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="responsavelNovo">Responsável</label>
+                <input type="text" id="responsavelNovo" placeholder="Nome do responsável" required />
+              </div>
+
+              <div class="form-group">
+                <label for="telefoneNovo">Telefone</label>
+                <input type="text" id="telefoneNovo" placeholder="(84) 99999-9999" required />
+              </div>
+
+              <div class="form-group">
+                <label for="emailNovo">E-mail</label>
+                <input type="email" id="emailNovo" placeholder="email@empresa.com" />
+              </div>
+
+              <div class="form-group">
+                <label for="cidadeNovo">Cidade</label>
+                <input type="text" id="cidadeNovo" placeholder="Ex: Assú/RN" />
+              </div>
+
+              <div class="form-group">
+                <label for="statusNovo">Status do cliente</label>
+
+                <select id="statusNovo" required>
+                  <option value="ativo">Ativo</option>
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="especialidadeInicial">Especialidade inicial</label>
+
+                <select id="especialidadeInicial">
+                  <option value="">Nenhuma agora</option>
+                  <option value="engenharia">Engenharia Civil</option>
+                  <option value="seguranca">Saúde e Segurança</option>
+                  <option value="arquitetura">Arquitetura</option>
+                </select>
+              </div>
+
+              <div class="form-group form-col-full">
+                <label for="observacoesNovo">Observações</label>
+
+                <textarea
+                  id="observacoesNovo"
+                  placeholder="Observações internas sobre este cliente..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Cadastrar cliente/token
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- NOVO SERVIÇO -->
+        <section class="tab-section" id="tab-novo-servico">
+          <div class="section-top">
+            <div>
+              <span class="section-badge">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                Atualização de conta
+              </span>
+
+              <h2>Adicionar novo serviço a um token existente</h2>
+
+              <p>
+                Vincule novos serviços e arquivos a uma conta já cadastrada.
+              </p>
+            </div>
+          </div>
+
+          <form class="admin-form" id="formNovoServico">
+            <div class="form-grid form-grid-2">
+              <div class="form-group">
+                <label for="tokenServico">Selecionar token/cliente</label>
+
+                <select id="tokenServico" required>
+                  <option value="">Selecione um cliente</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="areaServico">Especialidade / área</label>
+
+                <select id="areaServico" required>
+                  <option value="">Selecione</option>
+                  <option value="engenharia">Engenharia Civil</option>
+                  <option value="seguranca">Saúde e Segurança</option>
+                  <option value="arquitetura">Arquitetura</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="tituloServico">Nome do serviço / projeto</label>
+
+                <input
+                  type="text"
+                  id="tituloServico"
+                  placeholder="Ex: Projeto Estrutural do Galpão"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="statusServico">Status do serviço</label>
+
+                <select id="statusServico" required>
+                  <option value="Ativo">Ativo</option>
+                  <option value="Em revisão">Em revisão</option>
+                  <option value="Concluído">Concluído</option>
+                  <option value="Pendente">Pendente</option>
+                </select>
+              </div>
+
+              <div class="form-group form-col-full">
+                <label for="descricaoServico">Descrição</label>
+
+                <textarea
+                  id="descricaoServico"
+                  placeholder="Descreva o serviço cadastrado..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="linkVisualizarServico">Link para visualizar</label>
+
+                <input
+                  type="url"
+                  id="linkVisualizarServico"
+                  placeholder="https://drive.google.com/..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="linkBaixarServico">Link para baixar</label>
+
+                <input
+                  type="url"
+                  id="linkBaixarServico"
+                  placeholder="https://drive.google.com/..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="tituloDocumentoServico">Título do documento</label>
+
+                <input
+                  type="text"
+                  id="tituloDocumentoServico"
+                  placeholder="Ex: Memorial, PGR, PCMSO, FAR..."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="tipoDocumentoServico">Tipo do documento</label>
+
+                <input
+                  type="text"
+                  id="tipoDocumentoServico"
+                  placeholder="Ex: PDF"
+                  value="PDF"
+                />
+              </div>
+
+              <div class="form-group form-col-full">
+                <label for="linkDocumentoServico">Link do documento</label>
+
+                <input
+                  type="url"
+                  id="linkDocumentoServico"
+                  placeholder="https://drive.google.com/..."
+                />
+              </div>
+
+              <div class="form-group form-col-full">
+                <label for="notificacaoServico">Notificação para o cliente</label>
+
+                <textarea
+                  id="notificacaoServico"
+                  placeholder="Ex: Novo projeto cadastrado no seu portal."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-plus"></i>
+                Adicionar serviço
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- EDITAR CLIENTE -->
+        <section class="tab-section" id="tab-editar-cliente">
+          <div class="section-top">
+            <div>
+              <span class="section-badge">
+                <i class="fa-solid fa-pen-to-square"></i>
+                Atualização de dados
+              </span>
+
+              <h2>Editar cliente/token existente</h2>
+
+              <p>
+                Atualize status, telefone, empresa, token e outros dados já cadastrados.
+              </p>
+            </div>
+          </div>
+
+          <form class="admin-form" id="formEditarCliente">
+            <div class="form-grid form-grid-2">
+              <div class="form-group form-col-full">
+                <label for="clienteEditarSelect">Selecionar cliente</label>
+
+                <select id="clienteEditarSelect" required>
+                  <option value="">Selecione um cliente</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="empresaEditar">Nome da empresa</label>
+                <input type="text" id="empresaEditar" required />
+              </div>
+
+              <div class="form-group">
+                <label for="tokenEditar">Token</label>
+                <input type="text" id="tokenEditar" required />
+              </div>
+
+              <div class="form-group">
+                <label for="responsavelEditar">Responsável</label>
+                <input type="text" id="responsavelEditar" required />
+              </div>
+
+              <div class="form-group">
+                <label for="telefoneEditar">Telefone</label>
+                <input type="text" id="telefoneEditar" required />
+              </div>
+
+              <div class="form-group">
+                <label for="emailEditar">E-mail</label>
+                <input type="email" id="emailEditar" />
+              </div>
+
+              <div class="form-group">
+                <label for="cidadeEditar">Cidade</label>
+                <input type="text" id="cidadeEditar" />
+              </div>
+
+              <div class="form-group">
+                <label for="statusEditar">Status</label>
+
+                <select id="statusEditar" required>
+                  <option value="ativo">Ativo</option>
+                  <option value="inativo">Inativo</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="ultimaAtualizacaoEditar">Última atualização</label>
+                <input type="text" id="ultimaAtualizacaoEditar" readonly />
+              </div>
+
+              <div class="form-group">
+                <label for="dataCriacaoEditar">Criado em</label>
+                <input type="text" id="dataCriacaoEditar" readonly />
+              </div>
+
+              <div class="form-group form-col-full">
+                <label for="observacoesEditar">Observações</label>
+                <textarea id="observacoesEditar"></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Atualizar cliente
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- LISTAR CLIENTES -->
+        <section class="tab-section" id="tab-listar-clientes">
+          <div class="section-top section-top--between">
+            <div>
+              <span class="section-badge">
+                <i class="fa-solid fa-users"></i>
+                Contas cadastradas
+              </span>
+
+              <h2>Clientes cadastrados</h2>
+
+              <p>
+                Veja todos os clientes, tokens e status cadastrados na planilha.
+              </p>
+            </div>
+
+            <div class="table-actions">
+              <input
+                type="text"
+                id="buscarClienteInput"
+                class="table-search"
+                placeholder="Buscar por empresa, token ou responsável..."
+              />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table" id="clientesTable">
+              <thead>
+                <tr>
+                  <th>Empresa</th>
+                  <th>Token</th>
+                  <th>Responsável</th>
+                  <th>Telefone</th>
+                  <th>Status</th>
+                  <th>Criado em</th>
+                  <th>Última atualização</th>
+                </tr>
+              </thead>
+
+              <tbody id="clientesTableBody">
+                <tr>
+                  <td colspan="7" class="empty-row">Nenhum cliente carregado.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- LISTAR SERVIÇOS -->
+        <section class="tab-section" id="tab-listar-servicos">
+          <div class="section-top section-top--between">
+            <div>
+              <span class="section-badge">
+                <i class="fa-solid fa-folder-tree"></i>
+                Projetos e serviços
+              </span>
+
+              <h2>Serviços cadastrados</h2>
+
+              <p>
+                Consulte todos os serviços vinculados aos tokens já existentes.
+              </p>
+            </div>
+
+            <div class="table-actions">
+              <input
+                type="text"
+                id="buscarServicoInput"
+                class="table-search"
+                placeholder="Buscar por empresa, título ou área..."
+              />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table" id="servicosTable">
+              <thead>
+                <tr>
+                  <th>Empresa</th>
+                  <th>Token</th>
+                  <th>Área</th>
+                  <th>Serviço</th>
+                  <th>Status</th>
+                  <th>Data</th>
+                  <th>Link</th>
+                </tr>
+              </thead>
+
+              <tbody id="servicosTableBody">
+                <tr>
+                  <td colspan="7" class="empty-row">Nenhum serviço carregado.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- EXCLUIR CADASTRO -->
+        <section class="tab-section" id="tab-excluir-cadastro">
+          <div class="section-top">
+            <div>
+              <span class="section-badge section-badge--danger">
+                <i class="fa-solid fa-user-xmark"></i>
+                Área protegida
+              </span>
+
+              <h2>Excluir cadastro de cliente</h2>
+
+              <p>
+                Selecione a empresa que deseja excluir e informe a senha de autorização.
+                Essa área é protegida para evitar exclusões acidentais por funcionários.
+              </p>
+            </div>
+          </div>
+
+          <form class="admin-form delete-form" id="formExcluirCliente">
+            <div class="delete-alert">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+
+              <div>
+                <strong>Atenção</strong>
+
+                <p>
+                  A exclusão remove o cadastro do cliente e seus vínculos no painel.
+                  Use apenas quando tiver certeza da ação.
+                </p>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="form-group form-col-full">
+                <label for="clienteExcluirSelect">Selecionar cliente para excluir</label>
+
+                <select id="clienteExcluirSelect" required>
+                  <option value="">Selecione um cliente</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="deletePasswordInput">Senha de autorização</label>
+
+                <input
+                  type="password"
+                  id="deletePasswordInput"
+                  placeholder="Digite a senha do desenvolvedor"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="deleteConfirmInput">Confirmação</label>
+
+                <input
+                  type="text"
+                  id="deleteConfirmInput"
+                  placeholder="Digite EXCLUIR para confirmar"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="delete-preview" id="deletePreview">
+              <strong>Nenhum cliente selecionado.</strong>
+              <p>Selecione uma conta acima para visualizar os dados antes da exclusão.</p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn submit-btn--danger">
+                <i class="fa-solid fa-trash-can"></i>
+                Excluir cadastro selecionado
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- PORTFÓLIO GRANSTUDIO -->
+        <section class="tab-section" id="tab-portfolio-granstudio">
+          <div class="section-top">
+            <div>
+              <span class="section-badge section-badge--portfolio">
+                <i class="fa-solid fa-briefcase"></i>
+                GranStudio
+              </span>
+
+              <h2>Gerenciar Portfólio GranStudio</h2>
+
+              <p>
+                Acesse a página exclusiva de gerenciamento do portfólio GranStudio.
+              </p>
+            </div>
+          </div>
+
+          <div class="portfolio-single-card">
+            <div class="portfolio-single-icon">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <h3>Painel do Portfólio GranStudio</h3>
+
+            <p>
+              Clique no botão abaixo para abrir a página de gerenciamento do portfólio.
+              Todos os recursos de cadastro, edição e organização dos projetos ficam nessa página.
+            </p>
+
+            <a
+              href="granstudioadmin.html"
+              class="portfolio-yellow-btn portfolio-yellow-btn--center"
+              id="portfolioManagePageBtnInside"
+              rel="noopener noreferrer"
+            >
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              ABRIR GERENCIADOR DO PORTFÓLIO
+            </a>
+          </div>
+        </section>
+
+        <!-- LOGS DE ACESSO -->
+        <section class="tab-section" id="tab-logs-acesso">
+          <div class="section-top section-top--between">
+            <div>
+              <span class="section-badge section-badge--logs">
+                <i class="fa-solid fa-shield-halved"></i>
+                Segurança do painel
+              </span>
+
+              <h2>Logs de acesso</h2>
+
+              <p>
+                Registros de entrada no painel admin com funcionário, data, horário, dispositivo,
+                navegador, sistema, IP e localização aproximada quando disponível.
+              </p>
+            </div>
+
+            <button class="header-btn header-btn--logs" id="refreshLogsBtn" type="button">
+              <i class="fa-solid fa-rotate-right"></i>
+              Atualizar logs
+            </button>
+          </div>
+
+          <div class="logs-warning">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+              <strong>Sobre IP e localização</strong>
+              <p>
+                O navegador identifica dispositivo, sistema e navegador. IP e localização aproximada
+                precisam ser enviados/salvos pelo Apps Script ou serviço externo autorizado.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap logs-table-wrap">
+            <table class="admin-table logs-table" id="logsTable">
+              <thead>
+                <tr>
+                  <th>Funcionário</th>
+                  <th>E-mail</th>
+                  <th>Cargo</th>
+                  <th>Data</th>
+                  <th>Horário</th>
+                  <th>Dispositivo</th>
+                  <th>Navegador</th>
+                  <th>Sistema</th>
+                  <th>IP</th>
+                  <th>Localização</th>
+                </tr>
+              </thead>
+
+              <tbody id="logsTableBody">
+                <tr>
+                  <td colspan="10" class="empty-row">Nenhum log carregado.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- TUTORIAIS -->
+        <section class="tab-section" id="tab-tutoriais">
+          <div class="section-top">
+            <div>
+              <span class="section-badge">
+                <i class="fa-solid fa-circle-play"></i>
+                Treinamento interno
+              </span>
+
+              <h2>Tutoriais do painel admin</h2>
+
+              <p>
+                Área para vídeos explicando como usar o painel administrativo do GRANHUB
+                sem pesar a plataforma.
+              </p>
+            </div>
+          </div>
+
+          <div class="tutorials-grid">
+            <article class="tutorial-card">
+              <div class="tutorial-video-wrap">
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID_1"
+                  title="Tutorial 1"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="tutorial-card__content">
+                <h3>Como cadastrar um cliente e token</h3>
+                <p>Explique o passo a passo do cadastro inicial dentro do painel.</p>
+              </div>
+            </article>
+
+            <article class="tutorial-card">
+              <div class="tutorial-video-wrap">
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID_2"
+                  title="Tutorial 2"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="tutorial-card__content">
+                <h3>Como adicionar novos serviços</h3>
+                <p>Mostre como vincular áreas, documentos e projetos ao token existente.</p>
+              </div>
+            </article>
+
+            <article class="tutorial-card">
+              <div class="tutorial-video-wrap">
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID_3"
+                  title="Tutorial 3"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen>
+                </iframe>
+              </div>
+
+              <div class="tutorial-card__content">
+                <h3>Como usar a planilha e atualizar dados</h3>
+                <p>Explique como conferir a base e manter os registros organizados.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

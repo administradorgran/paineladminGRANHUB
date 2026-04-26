@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Painel Portfólio | Gransafety</title>
+
+  <link rel="stylesheet" href="granstudioadmin.css" />
+
+  <!-- Ícones -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+</head>
+<body>
+
+  <!-- LOADING -->
+  <div class="admin-loader" id="adminLoader">
+    <div class="admin-loader-card">
+      <img src="granstudio logo cinza.png" alt="Logo Gransafety" />
+      <div class="admin-loader-spinner"></div>
+      <div class="admin-loader-bar">
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÕES -->
+  <div class="toast-area" id="toastArea"></div>
+
+  <main class="portfolio-panel">
+
+    <!-- TOPO -->
+    <header class="panel-topbar">
+      <div class="panel-logo">
+        <img src="granstudio logo cinza.png" alt="Logo Gransafety" />
+      </div>
+
+      <div class="panel-top-actions">
+        <a
+          href="https://docs.google.com/spreadsheets/d/1wAPOgeO1uK1MXrefHWHwwWOifEUrEsd-oHlrvZGnumQ/edit?usp=sharing"
+          target="_blank"
+          class="top-btn"
+        >
+          <i class="fa-solid fa-table"></i>
+          Abrir planilha
+        </a>
+
+        <button class="top-btn" id="reloadProjectsBtn" type="button">
+          <i class="fa-solid fa-rotate-right"></i>
+          Atualizar dados
+        </button>
+
+        <a
+          href="www.gransafety.com"
+          target="_blank"
+          class="top-btn primary"
+        >
+          <i class="fa-solid fa-globe"></i>
+          Acessar portfólio
+        </a>
+      </div>
+    </header>
+
+    <div class="panel-layout">
+
+      <!-- MENU LATERAL -->
+      <aside class="panel-sidebar">
+        <button class="side-tab active" data-tab="overview" type="button">
+          <span><i class="fa-solid fa-chart-line"></i></span>
+          Visão geral
+        </button>
+
+        <button class="side-tab" data-tab="newProject" type="button">
+          <span><i class="fa-solid fa-plus"></i></span>
+          Novo projeto
+        </button>
+
+        <button class="side-tab" data-tab="projects" type="button">
+          <span><i class="fa-solid fa-folder-open"></i></span>
+          Projetos cadastrados
+        </button>
+
+        <button class="side-tab" data-tab="tutorials" type="button">
+          <span><i class="fa-solid fa-circle-play"></i></span>
+          Tutoriais
+        </button>
+      </aside>
+
+      <!-- CONTEÚDO -->
+      <section class="panel-content">
+
+        <!-- ABA VISÃO GERAL -->
+        <section class="panel-section active" id="overview">
+          <div class="section-heading">
+            <span class="section-badge">
+              <i class="fa-solid fa-chart-pie"></i>
+              Gestão do portfólio
+            </span>
+
+            <h1>Visão geral do painel</h1>
+            <p>
+              Gerencie projetos de arquitetura, imagens, categorias e publicações do portfólio em um só lugar.
+            </p>
+          </div>
+
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span><i class="fa-solid fa-layer-group"></i></span>
+              <div>
+                <small>Total de projetos</small>
+                <strong id="totalProjects">0</strong>
+              </div>
+            </article>
+
+            <article class="summary-card">
+              <span><i class="fa-solid fa-eye"></i></span>
+              <div>
+                <small>Projetos publicados</small>
+                <strong id="publishedProjects">0</strong>
+              </div>
+            </article>
+
+            <article class="summary-card">
+              <span><i class="fa-solid fa-pen-ruler"></i></span>
+              <div>
+                <small>Rascunhos</small>
+                <strong id="draftProjects">0</strong>
+              </div>
+            </article>
+
+            <article class="summary-card">
+              <span><i class="fa-solid fa-clock-rotate-left"></i></span>
+              <div>
+                <small>Última leitura</small>
+                <strong id="lastRead">--:--</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <div class="overview-box">
+              <h2>Resumo rápido</h2>
+
+              <div class="mini-grid">
+                <div>
+                  <span>Residenciais</span>
+                  <strong id="residentialCount">0</strong>
+                </div>
+
+                <div>
+                  <span>Comerciais</span>
+                  <strong id="commercialCount">0</strong>
+                </div>
+
+                <div>
+                  <span>Interiores</span>
+                  <strong id="interiorCount">0</strong>
+                </div>
+
+                <div>
+                  <span>Fachadas</span>
+                  <strong id="facadeCount">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="overview-box">
+              <h2>Ações rápidas</h2>
+
+              <div class="quick-actions">
+                <button class="quick-btn" data-go-tab="newProject" type="button">
+                  <span><i class="fa-solid fa-plus"></i></span>
+                  Cadastrar novo projeto
+                </button>
+
+                <button class="quick-btn" data-go-tab="projects" type="button">
+                  <span><i class="fa-solid fa-folder-open"></i></span>
+                  Ver projetos
+                </button>
+
+                <a
+                  href="https://docs.google.com/spreadsheets/d/SUA_PLANILHA_AQUI/edit"
+                  target="_blank"
+                  class="quick-btn"
+                >
+                  <span><i class="fa-solid fa-table"></i></span>
+                  Abrir planilha
+                </a>
+
+                <a
+                  href="https://SEU-SITE-AQUI.com/#portfolio"
+                  target="_blank"
+                  class="quick-btn"
+                >
+                  <span><i class="fa-solid fa-globe"></i></span>
+                  Acessar portfólio
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABA NOVO PROJETO -->
+        <section class="panel-section" id="newProject">
+          <form class="project-form" id="projectForm">
+            <div class="section-heading">
+              <span class="section-badge">
+                <i class="fa-solid fa-plus"></i>
+                <span id="formModeLabel">Cadastro inicial</span>
+              </span>
+
+              <h1 id="formTitle">Cadastrar novo projeto</h1>
+              <p>
+                Registre um projeto de arquitetura para aparecer automaticamente no portfólio do site.
+              </p>
+            </div>
+
+            <input type="hidden" id="projectId" />
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="titulo">Título do projeto</label>
+                <input
+                  type="text"
+                  id="titulo"
+                  placeholder="Ex: Residência Alto Padrão"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" required>
+                  <option value="">Selecione</option>
+                  <option value="Residencial">Residencial</option>
+                  <option value="Comercial">Comercial</option>
+                  <option value="Interiores">Interiores</option>
+                  <option value="Fachadas">Fachadas</option>
+                  <option value="Projeto 3D">Projeto 3D</option>
+                  <option value="Regularização">Regularização</option>
+                  <option value="Arquitetura">Arquitetura</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="status">Status do projeto</label>
+                <select id="status" required>
+                  <option value="publicado">Publicado</option>
+                  <option value="rascunho">Rascunho</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="imagemPrincipal">Imagem principal</label>
+                <input
+                  type="url"
+                  id="imagemPrincipal"
+                  placeholder="Cole o link da imagem principal do Google Drive"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label for="descricao">Descrição do projeto</label>
+              <textarea
+                id="descricao"
+                placeholder="Descreva o conceito, proposta, estilo e diferenciais do projeto..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="imagem1">Imagem interna 1</label>
+                <input type="url" id="imagem1" placeholder="Link do Google Drive" required />
+              </div>
+
+              <div class="form-group">
+                <label for="imagem2">Imagem interna 2</label>
+                <input type="url" id="imagem2" placeholder="Link do Google Drive" required />
+              </div>
+
+              <div class="form-group">
+                <label for="imagem3">Imagem interna 3</label>
+                <input type="url" id="imagem3" placeholder="Link do Google Drive" required />
+              </div>
+            </div>
+
+            <div class="preview-area">
+              <div class="preview-image">
+                <img id="previewImage" alt="Prévia do projeto" />
+                <span id="previewPlaceholder">Prévia da imagem principal</span>
+              </div>
+
+              <div class="preview-info">
+                <span id="previewCategory">Categoria</span>
+                <strong id="previewTitle">Título do projeto</strong>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="submit-btn" type="submit" id="saveProjectBtn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Salvar projeto
+              </button>
+
+              <button class="clear-btn" type="button" id="clearFormBtn">
+                Limpar campos
+              </button>
+
+              <button class="cancel-btn" type="button" id="cancelEditBtn">
+                Cancelar edição
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ABA PROJETOS -->
+        <section class="panel-section" id="projects">
+          <div class="section-heading">
+            <span class="section-badge">
+              <i class="fa-solid fa-folder-open"></i>
+              Biblioteca
+            </span>
+
+            <h1>Projetos cadastrados</h1>
+            <p>
+              Visualize, edite ou exclua projetos publicados no portfólio.
+            </p>
+          </div>
+
+          <div class="manager-tools">
+            <input
+              type="text"
+              id="searchProject"
+              placeholder="Buscar por título, categoria ou status..."
+            />
+          </div>
+
+          <div class="projects-list" id="projectsList">
+            <div class="list-loading">Carregando projetos...</div>
+          </div>
+        </section>
+
+        <!-- ABA TUTORIAIS -->
+        <section class="panel-section" id="tutorials">
+          <div class="section-heading">
+            <span class="section-badge">
+              <i class="fa-solid fa-circle-play"></i>
+              Treinamento interno
+            </span>
+
+            <h1>Tutoriais do painel admin</h1>
+            <p>
+              Área para vídeos ensinando como cadastrar, editar e manter os projetos do portfólio.
+            </p>
+          </div>
+
+          <div class="tutorial-grid">
+
+            <article class="tutorial-card">
+              <div class="video-box">
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID_1"
+                  title="Como cadastrar projeto"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="tutorial-info">
+                <h3>Como cadastrar um novo projeto</h3>
+                <p>Explique o passo a passo para adicionar imagens, descrição e categoria.</p>
+              </div>
+            </article>
+
+            <article class="tutorial-card">
+              <div class="video-box">
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID_2"
+                  title="Como editar projeto"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="tutorial-info">
+                <h3>Como editar ou excluir projetos</h3>
+                <p>Mostre como atualizar informações ou remover projetos antigos.</p>
+              </div>
+            </article>
+
+            <article class="tutorial-card">
+              <div class="video-box">
+                <iframe
+                  src="https://www.youtube.com/embed/VIDEO_ID_3"
+                  title="Como usar links do Drive"
+                  allowfullscreen
+                ></iframe>
+              </div>
+
+              <div class="tutorial-info">
+                <h3>Como usar links de imagens do Drive</h3>
+                <p>Ensine como deixar as imagens públicas e copiar o link correto.</p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </section>
+    </div>
+  </main>
+
+  <script src="granstudioadmin.js"></script>
+
+  <!-- BOTÃO FLUTUANTE VOLTAR GRANHUB -->
+<div class="btn-voltar-granhub">
+  <a href="index.html" class="granhub-link">
+    <span class="icon">
+      <i class="fa-solid fa-arrow-left"></i>
+    </span>
+    <span class="text">Voltar para o GranHub</span>
+  </a>
+</div>
+
+<!-- FONT AWESOME (ÍCONES) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</body>
+</html>
